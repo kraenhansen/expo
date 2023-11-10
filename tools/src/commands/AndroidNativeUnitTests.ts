@@ -19,12 +19,14 @@ const excludedInTests = [
   'expo-dev-client',
 ];
 
+/*
 const packagesNeedToBeTestedUsingBareExpo = [
   'expo-dev-launcher',
   'expo-dev-menu-interface',
   'expo-dev-menu',
   'expo-modules-core',
 ];
+ */
 
 type TestType = 'local' | 'instrumented';
 
@@ -88,7 +90,9 @@ export async function androidNativeUnitTests({
 
   const [androidPackagesTestedUsingBareProject, androidPackagesTestedUsingExpoProject] = partition(
     androidPackages,
-    (element) => packagesNeedToBeTestedUsingBareExpo.includes(element.packageName)
+    // (element) => packagesNeedToBeTestedUsingBareExpo.includes(element.packageName)
+    // Test all packages using bare expo
+    (element) => true
   );
 
   if (type === 'instrumented') {
